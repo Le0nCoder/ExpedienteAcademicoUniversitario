@@ -1,9 +1,9 @@
-#Variables de entorono y secretos reales
+# Variables de entorno y secretos reales
 .env
 .env.*
 !.env.example
 
-#Llaves privadas, certificados sensibles y respaldos de BD
+# Llaves privadas, certificados sensibles y respaldos de BD
 *.pem
 *.key
 *.p12
@@ -11,7 +11,7 @@
 *.dump
 *.back
 
-#Python y entornos virtuales
+# Python y entornos virtuales
 __pycache__/
 *.py[cod]
 *$py.class
@@ -20,11 +20,11 @@ venv/
 env/
 .pytest_cache/
 
-#Datos persistentes y logs locales
+# Datos persistentes y logs locales
 postgres_data/
 *.log
 
-#Editores y sistema operativo
+# Editores y sistema operativo
 .vscode/
 .idea/
 .DS_Store

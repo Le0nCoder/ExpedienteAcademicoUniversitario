@@ -35,7 +35,7 @@ def banner(titulo):
 
 def main():
     # -------------------------------------------------------------------------
-    # MÓDULO A.1: Registro y Autenticación (Argon2id + Salt + Pepper)
+    # MODULO A.1: Registro y Autenticacion (Argon2id + Salt + Pepper)
     # -------------------------------------------------------------------------
     banner("MODULO A.1: Registro y Autenticacion Robusta (Argon2id + Salt + Pepper)")
     usuarios = [
@@ -60,7 +60,7 @@ def main():
     print("Tokens JWT emitidos correctamente para control_escolar y docente.")
 
     # -------------------------------------------------------------------------
-    # MÓDULO A.2: Segregación de Bóveda y Tokenización Opaca
+    # MODULO A.2: Segregacion de Boveda y Tokenizacion Opaca
     # -------------------------------------------------------------------------
     banner("MODULO A.2: Alta de Expedientes con Segregacion y Token Opaco")
     expedientes_prueba = [
@@ -124,15 +124,15 @@ def main():
     target_token = tokens_creados[0]
 
     # -------------------------------------------------------------------------
-    # MÓDULO A.3: Control ABAC/OPA, Minimización y Prevención de Function Creep
+    # MODULO A.3: Control ABAC/OPA, Minimizacion y Prevencion de Function Creep
     # -------------------------------------------------------------------------
     banner("MODULO A.3: Zero Trust OPA (Minimizacion vs Function Creep)")
     st_ok, res_ok = request_json(
         API_URL, "GET", f"/expedientes/{target_token}",
         token=token_docente,
-        extra_headers={"X-Purpose": "evaluacion_academica"}
+        extra_headers={"X-Purpose": "consulta_tutoria"}
     )
-    print(f"Consulta Docente (evaluacion_academica) -> HTTP {st_ok}:")
+    print(f"Consulta Docente (consulta_tutoria) -> HTTP {st_ok}:")
     print(json.dumps(res_ok, indent=2, ensure_ascii=False))
 
     st_deny, res_deny = request_json(
@@ -143,7 +143,7 @@ def main():
     print(f"\nIntento Function Creep Docente (gestion_escolar) -> HTTP {st_deny}: {res_deny}")
 
     # -------------------------------------------------------------------------
-    # MÓDULO B.1: Retención Temporal (TTL) y Purga Automática
+    # MODULO B.1: Retencion Temporal (TTL) y Purga Automatica
     # -------------------------------------------------------------------------
     banner("MODULO B.1: Retencion Temporal (TTL = 5 segundos)")
     exp_temp = dict(expedientes_prueba[0])
@@ -164,7 +164,7 @@ def main():
     print(f"Consulta tras expirar TTL -> HTTP {st_ttl}: {res_ttl}")
 
     # -------------------------------------------------------------------------
-    # MÓDULO B.2: Exportación Analítica (Safe Harbor + k-Anonimato + l-Diversidad)
+    # MODULO B.2: Exportacion Analitica (Safe Harbor + k-Anonimato + l-Diversidad)
     # -------------------------------------------------------------------------
     banner("MODULO B.2: Exportacion Desidentificada (k=2, l=2)")
     st_ana, res_ana = request_json(
@@ -176,7 +176,7 @@ def main():
     print(json.dumps(res_ana, indent=2, ensure_ascii=False))
 
     # -------------------------------------------------------------------------
-    # MÓDULO B.3: Derechos ARCO y Sanitización Certificada NIST SP 800-88
+    # MODULO B.3: Derechos ARCO y Sanitizacion Certificada NIST SP 800-88
     # -------------------------------------------------------------------------
     banner("MODULO B.3: Derechos ARCO y Sanitizacion NIST SP 800-88 (JSON + PDF)")
     token_arco = tokens_creados[2]
@@ -190,7 +190,7 @@ def main():
     print(json.dumps(res_arco, indent=2, ensure_ascii=False))
 
     # -------------------------------------------------------------------------
-    # MÓDULO C.2 y C.3: Auditoría RFC 5424, Sanitización Regex y Correlación SIEM
+    # MODULO C.2 y C.3: Auditoria RFC 5424, Sanitizacion Regex y Correlacion SIEM
     # -------------------------------------------------------------------------
     banner("MODULO C: Correlacion SIEM en Tiempo Real y Sanitizacion Regex")
     print("Simulando 5 intentos fallidos de inicio de sesion (Fuerza Bruta)...")

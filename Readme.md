@@ -1,3 +1,6 @@
+`Readme.md`
+
+```markdown
 # Sistema de Gestión Académica Zero-Trust y Privacidad por Diseño (SIIAU)
 
 Plataforma contenerizada de gestión de expedientes académicos diseñada bajo los principios de arquitectura **Zero-Trust** y **Privacidad por Diseño (Privacy-by-Design)**. El sistema implementa aislamiento estricto de datos personales, control de acceso basado en atributos y propósito (ABAC), anonimización estadística formal, sanitización certificada conforme a NIST SP 800-88 Rev. 1, confinamiento a nivel de llamadas al sistema (Seccomp-BPF) y auditoría centralizada bajo el estándar Syslog RFC 5424.
@@ -22,7 +25,7 @@ La infraestructura se despliega mediante Docker Compose sobre una red interna ai
 ### Módulo A: Control de Acceso y Compartimentalización
 - **Autenticación Robusta**: Almacenamiento de contraseñas mediante **Argon2id** combinando una sal (Salt) criptográfica única por usuario y una pimienta (Pepper) secreta configurada a nivel de entorno, complementado con tokens de sesión JWT firmados.
 - **Segregación y Tokenización Opaca**: Separación física/lógica entre identidad y datos académicos mediante tokens opacos (`tok_acad_*`) generados con CSPRNG.
-- **Prevención de Function Creep y Minimización**: Evaluación externa en OPA que exige el encabezado `X-Purpose` en cada consulta. Un usuario con rol `docente` solo puede consultar con propósito `evaluacion_academica`, recibiendo un subconjunto mínimo de columnas y el promedio generalizado; cualquier intento de consulta con propósito administrativo (`gestion_escolar`) es denegado con código HTTP 403.
+- **Prevención de Function Creep y Minimización**: Evaluación externa en OPA que exige el encabezado `X-Purpose` en cada consulta. Un usuario con rol `docente` solo puede consultar con propósito `consulta_tutoria`, recibiendo un subconjunto mínimo de columnas y el promedio generalizado; cualquier intento de consulta con propósito administrativo (`gestion_escolar`) es denegado con código HTTP 403.
 
 ### Módulo B: Ciclo de Vida, Anonimización y Derechos ARCO
 - **Retención Temporal (TTL)**: Tarea asíncrona en segundo plano que verifica el campo `expira_en` y purga automáticamente tanto el token en la bóveda como el expediente asociado una vez vencido su tiempo de vida.
@@ -68,37 +71,45 @@ Proyecto-Integrador-A/
 ├── test_demo.py
 ├── .env.example
 ├── .gitignore
-└── README.md
+└── Readme.md
+
 ```
 
 ---
 
 ## Requisitos Previos
 
-- Sistema operativo Linux con Docker Engine y Docker Compose v2 instalados.
-- Python 3.10 o superior en el host para ejecutar el script de pruebas integrales (`test_demo.py`).
+* Sistema operativo Linux con Docker Engine y Docker Compose v2 instalados.
+* Python 3.10 o superior en el host para ejecutar el script de pruebas integrales (`test_demo.py`).
 
 ---
 
 ## Despliegue y Ejecución
 
 1. **Configurar variables de entorno**:
-   Copia la plantilla de ejemplo y define claves secretas robustas para JWT, Pepper de Argon2id y firma HMAC de certificados:
-   ```bash
-   cp .env.example .env
-   ```
+Copia la plantilla de ejemplo y define claves secretas robustas para JWT, Pepper de Argon2id y firma HMAC de certificados:
+```bash
+cp .env.example .env
+
+```
+
 
 2. **Asignar permisos al directorio de evidencias y construir los contenedores**:
-   ```bash
-   chmod 777 evidencias
-   sudo docker compose up -d --build
-   ```
+```bash
+chmod 777 evidencias
+sudo docker compose up -d --build
+
+```
+
 
 3. **Verificar el estado de los cuatro servicios**:
-   ```bash
-   sudo docker ps
-   ```
-   Deben encontrarse activos (`Up`) los contenedores `siiau-postgres` (`healthy`), `siiau-opa`, `siiau-siem` y `siiau-api`.
+```bash
+sudo docker ps
+
+```
+
+
+Deben encontrarse activos (`Up`) los contenedores `siiau-postgres` (`healthy`), `siiau-opa`, `siiau-siem` y `siiau-api`.
 
 ---
 
@@ -108,9 +119,11 @@ Para validar de extremo a extremo los Módulos A, B y C, ejecuta el script de de
 
 ```bash
 python3 test_demo.py
+
 ```
 
 El flujo automatizado ejecuta:
+
 1. Registro e inicio de sesión de usuarios con roles `control_escolar` y `docente`.
 2. Alta de expedientes con segregación de identidad en `vault_db` y datos académicos en `academic_db`.
 3. Consulta autorizada con minimización de datos y bloqueo de *Function Creep* mediante OPA.
@@ -120,6 +133,11 @@ El flujo automatizado ejecuta:
 7. Simulación de fuerza bruta y consultas masivas para disparar las alertas de correlación en el SIEM.
 
 ### Endpoints de Verificación del SIEM
-- Bitácora de eventos RFC 5424 sanitizados: `GET http://localhost:8001/logs`
-- Alertas de seguridad correlacionadas: `GET http://localhost:8001/alerts`
-- Documentación interactiva OpenAPI de la API principal: `http://localhost:8000/docs`
+
+* Bitácora de eventos RFC 5424 sanitizados: `GET http://localhost:8001/logs`
+* Alertas de seguridad correlacionadas: `GET http://localhost:8001/alerts`
+* Documentación interactiva OpenAPI de la API principal: `http://localhost:8000/docs`
+
+```
+
+```
