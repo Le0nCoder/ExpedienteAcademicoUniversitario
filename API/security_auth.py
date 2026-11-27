@@ -31,7 +31,7 @@ def create_access_token(username: str, rol: str, owner_token: str | None) -> str
 		"sub": username,
 		"rol": rol,
 		"owner_token": owner_token,
-		"exp": datetime.now(timezone.utc) + timedelta(hours = 2
+		"exp": datetime.now(timezone.utc) + timedelta(hours = 2)
 	}
 	return jwt.encode(payload, settings.JWT_SECRET, algorithm = "HS256")
 

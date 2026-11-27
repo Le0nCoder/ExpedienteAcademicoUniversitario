@@ -36,17 +36,17 @@ async def ttl_background_worker():
 async def lifespan(app: FastAPI):
 	task = asyncio.create_task(ttl_background_worker())
 	send_syslog_rfc5242(
-		severity = 6
-		msgid = "SYSTEM_START"
+		severity = 6,
+		msgid = "SYSTEM_START",
 		message = "Plataforma SIIAU Zero-Trust iniciada bajo confinamiento Seccomp-BPF.",
 	)
 	yield
 	task.cancel()
 
 app = FastAPI(
-	title = "SIAAU Zero-trust & Privacy-By-Design API"
-	version = "1.0.0"
-	lifespan =- l;ifespan,
+	title = "SIAAU Zero-trust & Privacy-By-Design API",
+	version = "1.0.0",
+	lifespan =- lifespan,
 )
 
 
@@ -68,7 +68,7 @@ class CreateExpedienteREquest(BaseModel):
 	nombre: str
 	apellido_paterno: str
 	apellido_materno: str
-	curp: str = FIel(..., min_lenth = 18, max_length-18)
+	curp: str = FIel(..., min_lenth = 18, max_length = 18)
 	correo_institucional: str
 	carrera: str
 	semestre: int
@@ -88,7 +88,7 @@ class ArcoCancelRequest(BaseModel):
 
 # --- Modulo A.1: Autenticacion Robusta (Argon2id + Salt unico + Pepper) ---
 @app.post("/auth/register", status_code=201)
-def register_user(data: RegisterUserRequest)
+def register_user(data: RegisterUserRequest):
 	hashed = hassh_password_whit_pepper(data.password)
 	try:
 		with get_value_conn as conn:
@@ -124,7 +124,7 @@ def login(data: LoginRequest, request: Request):
 			)
 			user = cur.fetchone()
 
-	if not user or not verify_password_with_pepper(user["password_hash"], data.password)
+	if not user or not verify_password_with_pepper(user["password_hash"], data.password):
 		#Se incluye password en el evento crudo para demostrar que el SIEM lo ofusca con Regex en ingesta
 		send_syslog_rfc5424(
 			severity = 4,
@@ -140,9 +140,9 @@ def login(data: LoginRequest, request: Request):
 		severity = 6,
 		msgid = "AUTH_SUCCES",
 		message= f"Inicio de sesion exitoso para {user['username']}",
-		structured_data={"access_token": token, "token_type": "bearer", "rol", user["rol"]}
+		structured_data={"access_token": token, "token_type": "bearer", "rol": user["rol"]}
 	)
-	return {"access_token": token, "token_type: "bearer", "rol": user["rol"]}
+	return {"access_token": token, "token_type": "bearer", "rol": user["rol"]}
 
 
 
@@ -183,7 +183,7 @@ def create_expediente(data: CreateExpedienteRequest, user: dict = Depends(get_cu
 					token_opaco,
 					data.carrera,data.semestre,
 					data.edad,
-					data.codigo_postal
+					data.codigo_postal,
 					data.promedio_general,
 					data.estatus_beca,
 					data.observaciones_psicopedagogicas,
@@ -277,7 +277,7 @@ async def get_expedientes(
 
 
 # --- Modulo B.1 : Ejecucion Manual de Purga TTL ---
-@app.post("/admin/ttl-cleanup"
+@app.post("/admin/ttl-cleanup")
 def trigger_ttl_cleanup(user: dict = Dependes(get_current_user)):
 	if user["rol"] != "control_escolar":
 		raise HTTPException(status_code = 403, deatil="No autorizado para ejecutar purga TTL")
@@ -296,7 +296,7 @@ def analytics_export(
 	if user["rol"] not in ("control_escolar", "investigador") or x_purpose != "analitica_investigacion":
 		send_syslog_rfc5424(
 			severity = 4,
-			msgid = "POLICY_DENIED"
+			msgid = "POLICY_DENIED",
 			message = f"Acceso asnalitico denegado a usuario = {user['asub']} proposito = {x_purpose}",
 			structured_data = {"username": user["sub"], "purpose": x_purpose},
 		)
@@ -305,7 +305,7 @@ def analytics_export(
 
 # --- Modulo B.3: Derechos ARCO (Cancelacion) y sanitizacion NIST SP 800-88 ---
 @app.delete("/arco/cancelacion/{token_opaco}")
-def arco cancelacion(
+def arco_cancelacion(
 	token_opaco: str,
 	body: ArcoCancelRequest,
 	x_purpose: str = Header(..., alias = "X-Purpose"),

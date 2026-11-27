@@ -8,9 +8,9 @@ CREATE TABLE usuarios_auth (
 	username VARCHAR(64) UNIQUE NOT NULL,
 	password_hash TEXT NOT NULL,
 	rol VARCHAR(32) NOT NULL,
-	owner_token VARCHAR(64) NULL
+	owner_token VARCHAR(64) NULL,
 	creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-):
+);
 
 CREATE TABLE boveda_identidades (
 	token_opaco varchar(64) PRIMARY KEY,
@@ -36,7 +36,7 @@ CREATE TABLE expediente_academicos (
 	promedio_general NUMERIC(4,2) NOT NULL,
 	estatus_beca VARCHAR(50) NOT NULL,
 	obsevaciones_psicoacademicas TEXT NOT NULL,
-	calificaciones JSOPNB NOT NULL,
+	calificaciones JSONB NOT NULL,
 	es_temporal BOOLEAN DEFAULT FALSE,
 	expira_en TIMESTAMP NULL,
 	actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP

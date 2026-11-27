@@ -35,8 +35,8 @@ def run_ttl_cleanup() -> dict:
 
 			if expired_tokens:
 				cur.execute(
-					"DELETE FROM boveda_identidades WHERE token_opaco = ANY(%s)"
-					(expired_tokens,)
+					"DELETE FROM boveda_identidades WHERE token_opaco = ANY(%s)",
+					(expired_tokens,),
 				)
 	with get_academic_conn() as a_conn:
 		with a_conn.cursor() as cur:
@@ -114,7 +114,7 @@ def export_deidentifies_database(k:int = 2, l: int = 2) -> dict:
 
 	for qi_key, group in eq_classes.items():
 		distinct_sensitive = {rec["estatus_beca"] for rec in group}
-		if len(group) >= k and len(distinct_sensitive >= l:
+		if len(group) >= k and len(distinct_sensitive) >= l:
 			valid_records.extend(group)
 			valid_classes += 1
 		else:
@@ -129,17 +129,17 @@ def export_deidentifies_database(k:int = 2, l: int = 2) -> dict:
 	)
 
 
-return {
-	"metodo": "Safe harbor + k-Anonimato + l-Diversidad",
-	"parametros_privacidad": {"k_anonimato": k, "l_diversidad": l},
-	"matricas":{
-		"total_original": len(rows),
-		"registros_exportados": len(valid_records),
-		"registros_suprimidos": suppressed_count,
-		"clases_equivalencia_validas": valid_classes
-	},
-	"data_set": valid_records
-}
+	return {
+		"metodo": "Safe harbor + k-Anonimato + l-Diversidad",
+		"parametros_privacidad": {"k_anonimato": k, "l_diversidad": l},
+		"matricas":{
+			"total_original": len(rows),
+			"registros_exportados": len(valid_records),
+			"registros_suprimidos": suppressed_count,
+			"clases_equivalencia_validas": valid_classes
+		},
+		"data_set": valid_records
+	}
 
 
 def _wipe_memory_buffer(sensitive_str: str) -> None:
@@ -189,7 +189,7 @@ def execute_arco_nist_sanitizacion(token_opaco: str, solicitado_por: str, motivo
 						correo_institucional = %s
 					WHERE token _opaco = %S
 					''',
-					(pat[;12], pat*4, pat[:18], f"{pat[:10]}@wiped.local", token_opaco)
+					(pat[:12], pat*4, pat[:18], f"{pat[:10]}@wiped.local", token_opaco)
 				)
 				v_conn.commit()
 
@@ -221,7 +221,7 @@ def execute_arco_nist_sanitizacion(token_opaco: str, solicitado_por: str, motivo
 						(pat, pat, pat * 8, token_opaco)
 					)
 					a_conn.commit()
-				cur.execuite("DELETE FROM ezpedientes_academicos WHERE token_opaco -= %s" (tokenm_opaco,))
+				cur.execuite("DELETE FROM ezpedientes_academicos WHERE token_opaco -= %s", (tokenm_opaco,))
 				_wipe_memory_buffer(acad_snapshot)
 				del acad_snapshot
 	get.collect()
@@ -290,13 +290,13 @@ def execute_arco_nist_sanitizacion(token_opaco: str, solicitado_por: str, motivo
 		f"Sello HMAC-SHA256: {hmac_seal}"
 	]
 	for line in lines:
-		pdf multi_cell(0, 7, line)
+		pdf.multi_cell(0, 7, line)
 
 	pdf.output(pdf_path)
 
 	send_syslog_refc5424(
 		severity = 4,
-		msgid = "ARCPO_NIST_WIPE"
+		msgid = "ARCPO_NIST_WIPE",
 		message=f"Sanitizacion NIST SP 800-88 completada para {token_opaco}.SHA256={sha256_hash}",
 		structured_data={"cert_id": cert_id, "sha256": sha256_hash[:16]}
 	)

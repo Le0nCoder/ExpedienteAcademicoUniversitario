@@ -22,10 +22,10 @@ allow if {
 
 allowed_colums := ["carrera", "semestre", "promedio_general", "estatus_beca", "calificaciones"] if {
 	input.role == "control_escolar"
-	input.purpose == "gestion_escolar
+	input.purpose == "gestion_escolar"
 }
 
-allowed_colums := ["carrera', "semestre", "promedio_general", "calificaciones"] if {
+allowed_colums := ["carrera", "semestre", "promedio_general", "calificaciones"] if {
 	input.role == "docente"
 	input.purpose == "consulta_tutoria"
 }

@@ -6,7 +6,7 @@ from config import settings
 async def evaluate_abac_policy(
 	role: str,
 	purpose: str,
-	owner_token: str | None = None
+	owner_token: str | None = None,
 	target_toke: str | None = None
 ) -> dict:
 	payload = {
@@ -26,7 +26,7 @@ async def evaluate_abac_policy(
 
 
 	if not result.get("allow", False):
-		raise HTTPExeption(:
+		raise HTTPExeption(
 			status_code = 403,
 			detail = f"Function Creep bloquieado opor OPA: rola '{role}' no autorizado para proposito '{purpose}'."
 		)

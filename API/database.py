@@ -9,8 +9,8 @@ def get_vault_conn():
 	conn = psycopg2.connect(
 		host = settings.DB_HOST,
 		dbname = settings.VAULT_DB,
-		user = settign.DB_USER,
-		password - settings.DB_PASS,
+		user = settigs.DB_USER,
+		password = settings.DB_PASS,
 		cursor_factory = RealDictCursor
 	)
 	try:
@@ -20,7 +20,7 @@ def get_vault_conn():
 		conn.rollback()
 		raise
 	finally:
-		con.close()
+		conn.close()
 
 @contextmanager
 def get_academic_conn():
@@ -28,7 +28,7 @@ def get_academic_conn():
 		host = settings.DB_HOST,
 		dbnmame = settings.ACADEMIC_BD,
 		user = settings.DB_USER,
-		password settings.DB_PASS,
+		password = settings.DB_PASS,
 		cursor_factory = RealDictCursor
 	)
 	try:
